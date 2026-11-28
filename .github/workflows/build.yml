@@ -1,16 +1,30 @@
 name: build
 on: workflow_dispatch
+permissions:
+  contents: write
 jobs:
   dist:
     strategy:
+      fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: {node-version: 20}
+        with:
+          node-version: 20
       - run: npm install
-      - run: npx electron-builder --publish never
-      - uses: actions/upload-artifact@v4
-        with: {name: "build-${{ matrix.os }}", path: dist/*}
+      - run: npx electron-builder --publish never -c.mac.identity=null
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v0.1.0
+          name: Nayziro Learn 0.1.0 (unsigned)
+          body: Unsigned builds. Your system will show a warning. See the README for how to open them. No data collection.
+          files: |
+            dist/*.exe
+            dist/*.dmg
+            dist/*.AppImage
+            dist/*.deb
