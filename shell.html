@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>Nayziro Learn</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; frame-src https:; img-src 'self' data:">
+<style>body{margin:0;display:flex;flex-direction:column;height:100vh;font-family:system-ui;background:#0B1E3B}
+#bar{display:flex;gap:6px;padding:6px;align-items:center}#tabs{display:flex;gap:4px;flex:1;overflow:auto}
+.t{background:#16335c;color:#fff;border-radius:8px;padding:6px 10px;cursor:pointer;white-space:nowrap}.t.a{background:#38BDF8;color:#0B1E3B}
+button,input{border:0;border-radius:8px;padding:6px 10px}#u{flex:2}#v{flex:1;display:flex}webview{flex:1;display:none}webview.a{display:flex}</style></head><body>
+<div id="bar"><button id="bk">←</button><button id="fw">→</button><input id="u" placeholder="https://..."><button id="nt">+</button></div>
+<div id="bar"><div id="tabs"></div></div><div id="v"></div>
+<script>
+var HOME='https://nayziro.pages.dev/browser',tabs=[],cur=null,v=document.getElementById('v'),tb=document.getElementById('tabs'),u=document.getElementById('u');
+function norm(s){s=s.trim();if(/^https?:\/\//.test(s))return s;if(/^[\w-]+(\.[\w-]+)+(\/.*)?$/.test(s))return 'https://'+s;return 'https://duckduckgo.com/?q='+encodeURIComponent(s)}
+function add(url){var w=document.createElement('webview');w.src=url;w.setAttribute('allowpopups','');v.appendChild(w);var t=document.createElement('div');t.className='t';t.textContent='تبويب';var o={w:w,t:t};
+t.onclick=function(){sel(o)};t.ondblclick=function(){w.remove();t.remove();tabs=tabs.filter(function(x){return x!==o});if(tabs.length)sel(tabs[0]);else add(HOME)};
+w.addEventListener('page-title-updated',function(e){t.textContent=e.title.slice(0,24)});w.addEventListener('did-navigate',function(e){if(cur===o)u.value=e.url});
+w.addEventListener('new-window',function(e){add(e.url)});tb.appendChild(t);tabs.push(o);sel(o)}
+function sel(o){cur=o;tabs.forEach(function(x){x.w.classList.toggle('a',x===o);x.t.classList.toggle('a',x===o)});try{u.value=o.w.getURL()}catch(e){u.value=''}}
+u.onkeydown=function(e){if(e.key==='Enter')cur.w.loadURL(norm(u.value))};
+document.getElementById('nt').onclick=function(){add(HOME)};document.getElementById('bk').onclick=function(){cur.w.goBack()};document.getElementById('fw').onclick=function(){cur.w.goForward()};
+add(HOME);
+</script></body></html>
