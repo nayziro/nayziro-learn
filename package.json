@@ -1,0 +1,3 @@
+{"name":"nayziro-learn","version":"0.1.0","description":"Nayziro Learn desktop browser shell (tabs + learning start page)","main":"main.js","license":"MIT","scripts":{"start":"electron .","dist":"electron-builder"},
+"devDependencies":{"electron":"^33.0.0","electron-builder":"^25.0.0"},
+"build":{"appId":"pages.dev.nayziro.learn","productName":"Nayziro Learn","files":["main.js","shell.html","preload.js"],"win":{"target":"nsis"},"mac":{"target":"dmg"},"linux":{"target":["AppImage","deb"]}}}
